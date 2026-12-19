@@ -1,0 +1,3 @@
+const t0=Date.now();window.LOGO=document.getElementById("ldlogo").src;window.ldDone=()=>{if(window.ldx)return;window.ldx=1;document.getElementById("ldb").classList.add("f");setTimeout(()=>{const e=document.getElementById("ld");e.classList.add("off");setTimeout(()=>e.remove(),900)},Math.max(400,2000-(Date.now()-t0)))};setTimeout(ldDone,9000)
+/* Se l'index viene aperto con doppio clic (file://) il browser blocca il caricamento dei modelli 3D. */
+if(location.protocol==='file:'){const n=document.querySelectorAll('#ld small');if(n.length)n[n.length-1].textContent='Per vedere il museo 3D serve un piccolo server locale: leggi LEGGIMI.txt';}
