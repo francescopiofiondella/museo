@@ -68,3 +68,37 @@ body.sch.tour #sm,body.sch.tour #sx,#sheet.open~#sm,#sheet.open~#sx{display:none
 #qz-send{border:0;font:inherit;cursor:pointer}
 #qz-msg{min-height:1.4em;color:var(--link);font-weight:bold}
 #qz-ok .go{border:0;font:inherit;cursor:pointer}
+
+/* Passaporto del visitatore */
+#pp{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(160px + env(safe-area-inset-bottom,0px));font:inherit;font-size:14px;color:#f4e6c8;background:rgba(20,16,12,.78);border:1px solid rgba(244,230,200,.6);border-radius:999px;padding:8px 14px;z-index:5;cursor:pointer}
+@media (pointer:fine){#pp{bottom:calc(26px + env(safe-area-inset-bottom,0px))}}
+#sheet.open~#pp,body.tour #pp{display:none}
+#pp:focus-visible,.ppc button:focus-visible{outline:3px solid #f4e6c8;outline-offset:2px}
+.pst{--c:#b3372a;--r:0deg;display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:92px;box-sizing:border-box;border:3px double var(--c);border-radius:50%;color:var(--c);text-align:center;line-height:1.1;transform:rotate(var(--r));background:rgba(255,255,255,.04)}
+.pst .pi{font-size:26px;line-height:1}
+.pst b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.pst small{font-size:10px;max-width:74px}
+.pst.sm{width:84px;height:84px;background:rgba(250,244,232,.96)}
+.pst.vuoto{--c:currentColor;border:2px dashed var(--line);opacity:.5;transform:none;background:none}
+.ppt{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 20px;border-radius:18px;background:rgba(20,16,12,.88);color:#f4e6c8;text-align:center;pointer-events:none;animation:ppin .45s cubic-bezier(.2,1.6,.4,1) both,ppout .4s 1.9s forwards}
+.ppt .pst{animation:ppst .5s .1s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes ppin{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ppst{from{transform:rotate(var(--r)) scale(2.4);opacity:0}to{transform:rotate(var(--r)) scale(1);opacity:1}}
+@keyframes ppout{to{opacity:0}}
+.ppo{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.ppc{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;max-width:420px;width:100%;max-height:90%;overflow:auto;box-sizing:border-box}
+.ppc h2{margin:0 0 .3em;font-size:1.25rem}
+.ppg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.ppf{border-top:1px solid var(--line);padding-top:.6em;margin-top:.4em}
+.ppf button.go{border:0;font:inherit;cursor:pointer;display:inline-block;margin-top:.4em;padding:10px 18px;border-radius:999px;background:var(--link);color:var(--bg);font-weight:bold}
+.ppr{margin:.8em 0 0;display:flex;justify-content:space-between;align-items:center}
+.ppz{font:inherit;font-size:.8rem;background:none;border:0;color:var(--fg);opacity:.6;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ppt,.ppt .pst{animation:none}}
+
+/* Mappa */
+#mp{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(206px + env(safe-area-inset-bottom,0px));font:inherit;font-size:14px;color:#f4e6c8;background:rgba(20,16,12,.78);border:1px solid rgba(244,230,200,.6);border-radius:999px;padding:8px 14px;z-index:5;cursor:pointer}
+@media (pointer:fine){#mp{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+#sheet.open~#mp,body.tour #mp{display:none}
+#mp:focus-visible{outline:3px solid #f4e6c8;outline-offset:2px}
+.mpc{text-align:center}.mpc h2,.mpc p{text-align:left}
+.mpv{display:block;margin:10px auto;border-radius:12px;cursor:pointer;touch-action:manipulation}
