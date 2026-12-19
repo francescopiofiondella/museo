@@ -21,5 +21,5 @@ const CTA_CONFIG={
      'salva.php' le aggiunge al file dati/risposte.txt sul server della scuola
      (serve un hosting con PHP: vedi LEGGIMI.txt). Se usi un altro servizio
      (es. Formspree), metti qui il suo indirizzo: riceve un POST in JSON. */
-  formEndpoint:'salva.php'
+  formEndpoint:'https://formspree.io/f/xkjbvaav'
 };
