@@ -1,0 +1,53 @@
+MUSEO ISISS MATESE - struttura del progetto
+===========================================
+
+index.html          Solo la struttura della pagina (testi e schede)
+css/style.css       Stili
+js/app.js           Logica del museo (3D, tour, Snake, IA, ricerca)
+js/assets.js        Percorsi dei modelli 3D
+js/config.js        DATE E CONTATTI dell'open day (da aggiornare ogni anno)
+js/cta.js           Pulsante "Iscriviti · Open day", questionario e scheda contatti
+salva.php           Salva le risposte del questionario in dati/risposte.txt (serve hosting con PHP)
+dati/               Qui compare risposte.txt: NON deve essere pubblico
+js/caricamento.js   Schermata di caricamento
+js/lib/             Librerie esterne (GLTFLoader)
+assets/models/      Modelli 3D usati: museo.glb, robot.glb (Matty)
+assets/img/         Logo e immagini delle schede
+assets/non_usati/   Arredi e texture presenti nella v8 ma mai usati: si possono cancellare
+scuola/             La scuola in 3D: scuola.js (codice), modello.json (geometrie), tex/ e img/
+video/              Video Nativity 1, 2 e 3
+
+COME APRIRLO IN LOCALE
+----------------------
+Facendo doppio clic su index.html il browser blocca il caricamento dei modelli 3D.
+Serve un piccolo server locale:
+  - Windows: doppio clic su avvia-server.bat
+  - Mac/Linux: ./avvia-server.sh
+Poi apri http://localhost:8000
+
+COME PUBBLICARLO
+----------------
+Carica l'intera cartella (non solo index.html) sul sito, mantenendo le sottocartelle.
+Nota: three.js viene ancora caricato da cdnjs.cloudflare.com (serve internet).
+
+OPEN DAY E ISCRIZIONI
+---------------------
+Apri js/config.js con un editor di testo e compila "openDay" con data e orario
+(es. 'sabato 17 gennaio 2027, dalle 15:00 alle 18:00'). Facoltativi: "openDayLink"
+(modulo di prenotazione) ed "email". Finche' "openDay" e' vuoto il museo rimanda
+al sito della scuola. Controlla anche che il link delle iscrizioni online sia ancora valido.
+
+QUESTIONARIO E FILE TXT
+-----------------------
+Il pulsante "Iscriviti · Open day" apre un questionario (ti e' piaciuto? ti interessa
+l'indirizzo? da che scuola vieni? nome) e, se compilato, salva uno studente alla volta
+in dati/risposte.txt.
+- Funziona solo se il museo e' su un hosting con PHP (come il sito della scuola).
+  Su GitHub Pages il salvataggio NON funziona: le pagine statiche non possono scrivere file.
+  In quel caso metti in js/config.js, alla voce formEndpoint, l'indirizzo di un servizio
+  esterno (es. Formspree o uno script Google) che riceve i dati in JSON.
+- Il file risposte.txt si legge dal pannello/FTP dell'hosting. Controlla che la cartella dati/
+  non sia scaricabile da internet (il file .htaccess la protegge su Apache).
+- Sono dati di minorenni: serve l'informativa privacy della scuola e, sotto i 14 anni,
+  il consenso dei genitori. Verifica con il referente privacy dell'istituto.
+- salva.php non e' stato provato su un vero server: fai una prova con una risposta finta.
